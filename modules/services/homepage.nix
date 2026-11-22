@@ -20,6 +20,7 @@
         oidc = {
           redirect_uris = [
             "${config.kibadda.services.homepage.url}/auth/callback"
+            "http://localhost:8000/auth/callback"
           ];
           method = "post";
         };
