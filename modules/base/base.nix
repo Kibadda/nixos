@@ -71,6 +71,26 @@
               inherit (prev) config;
             };
           })
+          # Workaround: nixos-26.11 ships openexr 3.5.4 whose pyproject.toml pins
+          # build==1.6.1 / scikit-build-core==1.1.1 while nixpkgs has 1.5.1 / 1.0.2,
+          # so `nixos-rebuild` fails building python3.14-openexr (pulled in via
+          # immich-ml -> pillow-jxl-plugin check inputs). Upstream fixed this by
+          # dropping the pins; drop this overlay once nixos-26.11 has the fix.
+          # https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/openexr/default.nix
+          (_final: prev: {
+            pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+              (
+                _pyfinal: pyprev:
+                prev.lib.optionalAttrs (pyprev ? openexr) {
+                  openexr = pyprev.openexr.overridePythonAttrs (_: {
+                    postPatch = ''
+                      sed -i 's/==[^"]*"/"/g' pyproject.toml
+                    '';
+                  });
+                }
+              )
+            ];
+          })
         ];
         config = {
           allowUnsupportedSystem = true;
