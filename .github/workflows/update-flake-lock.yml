@@ -10,6 +10,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: "Set up deploy key (private flake input: homepage)"
+        env:
+          DEPLOY_KEY: ${{ secrets.HOMEPAGE_KEY }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -t rsa,ecdsa,ed25519 github.com >> ~/.ssh/known_hosts
+          echo "GIT_SSH_COMMAND=ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes" >> "$GITHUB_ENV"
       - name: Install Nix
         uses: cachix/install-nix-action@v27
         with:
