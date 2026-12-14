@@ -65,6 +65,12 @@
           inputs.llm-agents.overlays.shared-nixpkgs
           inputs.nur.overlays.default
           inputs.work.overlays.default
+          (_final: prev: {
+            unstable = import inputs.nixpkgs-unstable {
+              inherit (prev.stdenv.hostPlatform) system;
+              inherit (prev) config;
+            };
+          })
         ];
         config = {
           allowUnsupportedSystem = true;

@@ -36,7 +36,7 @@
       services = {
         nextcloud = {
           enable = true;
-          package = pkgs.nextcloud33;
+          package = pkgs.nextcloud34;
           hostName = "${config.kibadda.services.nextcloud.hostname}";
           database.createLocally = true;
           home = "/mnt/nextcloud";

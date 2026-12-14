@@ -25,12 +25,11 @@
         enable = true;
 
         secrets = {
-          manual = true;
-          jwtSecretFile = pkgs.writeText "jwtSecret" secrets.pi.authelia.jwtSecret;
-          storageEncryptionKeyFile = pkgs.writeText "storageEncryptionKey" secrets.pi.authelia.storageEncryptionKey;
-          sessionSecretFile = pkgs.writeText "sessionSecret" secrets.pi.authelia.sessionSecret;
-          oidcHmacSecretFile = pkgs.writeText "oidcHmacSecret" secrets.pi.authelia.oidcHmacSecret;
-          oidcIssuerPrivateKeyFile = pkgs.writeText "oidcIssuerPrivateKey" secrets.pi.authelia.oidcIssuerPrivateKey;
+          jwtSecretFile = "/etc/authelia/jwtSecret";
+          storageEncryptionKeyFile = "/etc/authelia/storageEncryptionKey";
+          sessionSecretFile = "/etc/authelia/sessionSecret";
+          oidcHmacSecretFile = "/etc/authelia/oidcHmacSecret";
+          oidcIssuerPrivateKeyFile = "/etc/authelia/oidcIssuerPrivateKey";
         };
 
         settings = {
@@ -97,14 +96,30 @@
 
       environment = {
         systemPackages = [ pkgs.authelia ];
-        etc = {
-          "authelia/users.yml".source =
-            let
-              format = pkgs.formats.yaml { };
-              usersFile = format.generate "users.yml" secrets.pi.authelia.users;
-            in
-            usersFile;
-        };
+        etc =
+          lib.mapAttrs'
+            (
+              name: value:
+              lib.nameValuePair "authelia/${name}" {
+                text = value;
+                mode = "0400";
+              }
+            )
+            {
+              jwtSecret = secrets.pi.authelia.jwtSecret;
+              storageEncryptionKey = secrets.pi.authelia.storageEncryptionKey;
+              sessionSecret = secrets.pi.authelia.sessionSecret;
+              oidcHmacSecret = secrets.pi.authelia.oidcHmacSecret;
+              oidcIssuerPrivateKey = secrets.pi.authelia.oidcIssuerPrivateKey;
+            }
+          // {
+            "authelia/users.yml".source =
+              let
+                format = pkgs.formats.yaml { };
+                usersFile = format.generate "users.yml" secrets.pi.authelia.users;
+              in
+              usersFile;
+          };
       };
     };
 }

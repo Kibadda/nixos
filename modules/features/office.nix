@@ -18,7 +18,7 @@
           sshfs
           bruno
           kibadda.work
-          linphone
+          unstable.linphone
           libreoffice
         ];
 
