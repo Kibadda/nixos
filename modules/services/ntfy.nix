@@ -24,8 +24,6 @@
 
       services.ntfy-sh = {
         enable = true;
-        user = "ntfy";
-        group = "ntfy";
         settings = {
           base-url = config.kibadda.services.ntfy.url;
           behind-proxy = true;
@@ -53,6 +51,7 @@
         services.ntfy-sh.serviceConfig = {
           DynamicUser = lib.mkForce false;
           User = "ntfy";
+          Group = "ntfy";
         };
 
         tmpfiles.rules = [

@@ -42,7 +42,6 @@
           home = "/mnt/nextcloud";
           config = {
             dbtype = "sqlite";
-            adminpassFile = "/etc/nextcloud/adminpass";
           };
           extraApps = {
             oidc_login = pkgs.nextcloud33Packages.apps.oidc_login;
@@ -86,10 +85,6 @@
         };
 
         nginx.enable = false;
-      };
-
-      environment.etc = {
-        "nextcloud/adminpass".text = secrets.pi.nextcloud.password;
       };
     };
 }

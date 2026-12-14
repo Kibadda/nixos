@@ -25,6 +25,7 @@
         enable = true;
 
         secrets = {
+          manual = true;
           jwtSecretFile = pkgs.writeText "jwtSecret" secrets.pi.authelia.jwtSecret;
           storageEncryptionKeyFile = pkgs.writeText "storageEncryptionKey" secrets.pi.authelia.storageEncryptionKey;
           sessionSecretFile = pkgs.writeText "sessionSecret" secrets.pi.authelia.sessionSecret;

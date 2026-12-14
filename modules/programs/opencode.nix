@@ -138,10 +138,6 @@
             '';
           };
 
-          tui = {
-            scroll_acceleration.enabled = true;
-          };
-
           settings = {
             default_agent = "caveman";
             permission = {
