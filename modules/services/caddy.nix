@@ -56,7 +56,7 @@
         enable = true;
         package = pkgs.caddy.withPlugins {
           plugins = [ "github.com/caddy-dns/netcup@v1.0.0" ];
-          hash = "sha256-l7XduHFcwzue7BB4GINR3/ItRyG6zIYx4S47NKezMds=";
+          hash = "sha256-yVJooGTGW2O4Xz+NDI8KFeHWkQ22qGsyEc6Mvu8lsIM=";
         };
         email = secrets.base.email;
         globalConfig = ''
