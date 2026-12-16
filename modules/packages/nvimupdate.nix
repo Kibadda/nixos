@@ -12,6 +12,7 @@
           pkgs.cmake
           pkgs.gettext
           pkgs.ninja
+          pkgs.zig
         ];
         text = ''
           set -e
